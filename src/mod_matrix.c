@@ -2,7 +2,7 @@
 
 #define MTX_MULR 1664525u  /* ground truth: LCG multiplier */
 #define MTX_ADD  1013904223u /* ground truth: LCG increment */
-static const char MTX_MARK[] = "MATRIX-LCG-77a3";
+const char MTX_MARK[] = "MATRIX-LCG-77a3"; /* external: survives -O2 */
 
 void mtx_fill_seed(int m[4][4], unsigned int seed) {
     unsigned int s = seed;

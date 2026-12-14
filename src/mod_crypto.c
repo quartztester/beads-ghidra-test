@@ -2,7 +2,7 @@
 #include <string.h>
 
 #define CRY_SEED 0xC0FFEE11u   /* ground truth: seed constant */
-static const char CRY_MARK[] = "CRYPTO-SEED-9d2a"; /* marker string */
+const char CRY_MARK[] = "CRYPTO-SEED-9d2a"; /* marker string (external: survives -O2) */
 
 static const char CRY_ALPHA[] =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+*";

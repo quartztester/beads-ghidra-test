@@ -4,7 +4,7 @@
 #include <string.h>
 
 #define PRS_MAXKEY 32
-static const char PRS_MARK[] = "PARSE-STATE-1e8c";
+const char PRS_MARK[] = "PARSE-STATE-1e8c"; /* external: -O2 strips static-and-folded, breaking marker scans */
 
 enum { ST_KEY = 0, ST_WS = 1, ST_VAL = 2, ST_DROP = 3 };
 

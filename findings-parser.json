@@ -1,0 +1,52 @@
+{
+ "module": "parser",
+ "functions": [
+  {
+   "name": "prs_parse_line",
+   "address": "001019f0",
+   "magic_constants": [
+    "32 (max-key: local_44 < 0x1f)",
+    "0x3d '='",
+    "0x3a ':'",
+    "0x22 '\"'",
+    "0x23 '#'",
+    "states 0-3 (4-state machine)"
+   ],
+   "marker": null
+  },
+  {
+   "name": "prs_count_kv",
+   "address": "00101be0",
+   "magic_constants": [
+    "0x3d '='",
+    "0x3a ':'"
+   ],
+   "marker": null
+  },
+  {
+   "name": "prs_int_value",
+   "address": "00101c60",
+   "magic_constants": [
+    "0x80 (128 line buffer)",
+    "0x100 (256 line cap)"
+   ],
+   "marker": null
+  },
+  {
+   "name": "prs_selftest",
+   "address": "00101dc0",
+   "magic_constants": [
+    "0x40",
+    "0x656d616e 'name'",
+    "0x6568742023206968 'hi #the'",
+    "0x657265 'ere'",
+    "0x1f90 (8080)",
+    "2 (expected kv count)"
+   ],
+   "marker": null
+  }
+ ],
+ "marker_string_expected": "PARSE-STATE-1e8c",
+ "marker_found": false,
+ "marker_note": "search_strings for PARSE / 1e8c / STATE-1e8c / PARSE-STATE-1e8c: no match; only 'parser', 'mod_parser.c', usage string. No bare /decompile; used get_functions bulk fields=decompiled_code. get_functions name_filter/filter/search params unsupported; resolved names via functions= csv."
+}

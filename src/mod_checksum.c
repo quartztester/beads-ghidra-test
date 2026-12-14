@@ -3,7 +3,7 @@
 
 #define CHK_POLY  0xEDB88320u /* ground truth: reflected CRC32 poly */
 #define CHK_FLET  0xBEEF0022u /* ground truth: fletcher seed */
-static const char CHK_MARK[] = "CRC-POLY-4f7b";
+const char CHK_MARK[] = "CRC-POLY-4f7b"; /* external: survives -O2 */
 
 static unsigned int chk_table_ready;
 static unsigned int chk_table[256];

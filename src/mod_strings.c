@@ -3,7 +3,7 @@
 #include <string.h>
 
 #define STR_KEY 0x5Au /* ground truth: rot key */
-static const char STR_MARK[] = "STRROT-KEY-55b9";
+const char STR_MARK[] = "STRROT-KEY-55b9"; /* external: survives -O2 */
 
 /* shift printable ASCII by key mod 94 starting at 33; other bytes pass through */
 void str_rotkey(const char *in, char *out, unsigned char key) {
