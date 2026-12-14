@@ -1,5 +1,13 @@
 vaultkey.stripped
 *.o
+findings-*.json
+.agents/
+.claude/
+.codex/
+.cursor/
+AGENTS.md
+CLAUDE.md
+.beads.gate.lock
 
 # Beads / Dolt files (added by bd init)
 .dolt/

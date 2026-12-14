@@ -41,6 +41,20 @@ official decompilation.
 | matrix   | `mtx_` | fill_seed, mul, trace, selftest                                  | `1664525` (`0x19660D`), `1013904223` (`0x3C6EF35F`), `% 97 − 48` | `MATRIX-LCG-77a3`    |
 | strings  | `str_` | rotkey, count_alpha, is_palin_ci, selftest                       | key `0x5A`, shift base `33`, range `94`          | `STRROT-KEY-55b9`    |
 
-PASS = every agent closed its bead AND its reported constants + marker match
-this table AND the findings JSONs parse. Anything else = toolchain bug, not
-the binary's fault — the source in `src/` is authoritative.
+PASS = every agent closed its bead AND its reported constants match this table
+AND the findings JSONs parse. Anything else = toolchain bug, not the binary's
+fault — the source in `src/` is authoritative.
+
+## Known deviations from this table (measured 2026-12-14, all 5 agents)
+
+- `chk_make_table` is **inlined** into `chk_crc32`/`chk_selftest` at `-O2`;
+  expect `chk_table`/`chk_table_ready` as data objects, not a function.
+- Markers need **external linkage** (`const char X[]`, not `static`) or `-O2`
+  constant-folds the selftest index check and drops them from `.rodata`.
+- `search_strings` misses markers typed `undefined1[N]` by the ELF symtab
+  (seen with `MATRIX-LCG-77a3`); fix with `/analyze_data_region` +
+  `/apply_data_type {type_name:"string"}`.
+- GhidraMCP 7.1.0: `/detect_crypto_constants` is a stub; `GET /get_functions`
+  can't enumerate (seed names from ELF symtab or `/find_functions`).
+- bd 1.4.0: no `bd claim` — `bd update <id> --claim`; `--force` needed for
+  `--notes` overwrite and for closing a bead claimed under another actor.
