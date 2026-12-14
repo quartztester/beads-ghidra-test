@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "beads_ghidra_test",
+  "project_id": "1bff6e09-e089-4de5-8b13-5fac5f8e5ca8"
+}
