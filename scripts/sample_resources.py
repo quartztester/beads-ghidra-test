@@ -30,7 +30,7 @@ with open(csv_path, "w", newline="") as fh:
         w.writerow([round(time.time()), round(busy * cores, 1), round(busy * cores, 1), mu, l1, l5, l15])
         fh.flush()
 
-rows = list(csv.DictReader(open(csv_path)))[1:]
+rows = [r for r in csv.DictReader(open(csv_path)) if r["t"] and r["t"].replace(".","").isdigit()][0:]
 print("PEAK cpu_pct_of_all_cores", max(float(r["cpu_pct_of_all_cores"]) for r in rows))
 print("PEAK mem_used_MiB", max(int(r["mem_used_MiB"]) for r in rows))
 print("PEAK load1", max(float(r["load1"]) for r in rows))
