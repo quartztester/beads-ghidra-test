@@ -1,4 +1,4 @@
-# Beads (generated: 2026-12-14 19:21:16H:19:21:16M — refresh: bd export --output .beads/issues.jsonl)
+# Beads (generated 2026-12-14 19:23:07 UTC by pre-commit hook; manual refresh: bd export --output .beads/issues.jsonl)
 
 ✓ beads-ghidra-test-0ug P2 task ghidra-smoke:matrix
 ✓ beads-ghidra-test-7a7 P2 task ghidra-smoke2:checksum

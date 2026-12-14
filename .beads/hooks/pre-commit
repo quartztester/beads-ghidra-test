@@ -70,3 +70,10 @@ if command -v bd >/dev/null 2>&1; then
   if [ "$_bd_exit" -ne 0 ]; then exit "$_bd_exit"; fi
 fi
 # --- END BEADS INTEGRATION v1.4.0 ---
+
+# beads-in-git: keep the committed snapshot fresh in every commit (repo convention, added manually)
+if command -v bd >/dev/null 2>&1 && [ -z "$BEADS_SNAPSHOT_OFF" ]; then
+  bd export --output .beads/issues.jsonl >/dev/null 2>&1 || true
+  { echo "# Beads (generated $(date -u '+%F %T') UTC by pre-commit hook; manual refresh: bd export --output .beads/issues.jsonl)"; echo; bd list --all 2>&1; } > ISSUES.md
+  git add .beads/issues.jsonl ISSUES.md
+fi
